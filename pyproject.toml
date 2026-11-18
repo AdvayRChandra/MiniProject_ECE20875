@@ -1,0 +1,14 @@
+[project]
+name = "miniproject-ece20875"
+version = "0.1.0"
+authors = [
+    { name = "Advay Chandra" },
+    { name = "Santino Crudele-Sands" },
+]
+dependencies = [
+    "pandas",
+    "numpy",
+    "scipy",
+    "scikit-learn",
+    "matplotlib",
+]
