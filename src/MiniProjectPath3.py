@@ -22,8 +22,17 @@ X_train, X_test, y_train, y_test = train_test_split(images, labels, test_size=0.
 def dataset_searcher(number_list,images,labels):
   #insert code that when given a list of integers, will find the labels and images
   #and put them all in numpy arrary (at the same time, as training and testing data)
-  pass
-  #return images_nparray, labels_nparray
+  images_list = []
+  labels_list = []
+  for number in number_list:
+    indices = np.where(labels == number)[0]
+    for i in indices:
+      images_list.append(images[i])
+      labels_list.append(labels[i])
+  images_nparray = np.array(images_list)
+  labels_nparray = np.array(labels_list)
+  
+  return images_nparray, labels_nparray
 
 def print_numbers(images,labels):
   #insert code that when given images and labels (of numpy arrays)
