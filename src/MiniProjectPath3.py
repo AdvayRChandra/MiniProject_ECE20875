@@ -28,7 +28,19 @@ def dataset_searcher(number_list,images,labels):
 def print_numbers(images,labels):
   #insert code that when given images and labels (of numpy arrays)
   #the code will plot the images and their labels in the title. 
-  pass
+
+  count = min(9, len(images))
+  fig, axes = plt.subplots(2, 5, figsize = (15, 5))
+
+  for axis, (image, label) in range(zip(axes.flatten(), images, labels)):
+    axis.imshow(image, cmap="gray")
+    axis.set_title(f"Label: {label}")
+    axis.axis("off")
+
+  for axis in list(axes.flatten())[count:]:
+    axis.axis("off")
+
+  plt.show()
 
 class_numbers = [2,0,8,7,5]
 #Part 1
