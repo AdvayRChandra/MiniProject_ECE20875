@@ -115,7 +115,7 @@ X_train_poison = X_train + poison
 #When fitting the KernelPCA method, the input image of size 8x8 should be reshaped into 1 dimension
 #So instead of using the X_train_poison data of shape 718 (718 images) by 8 by 8, the new shape would be 718 by 64
 
-X_train_denoised = # fill in the code here
+# X_train_denoised = # fill in the code here
 
 
 #Part 14-15
