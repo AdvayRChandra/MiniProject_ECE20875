@@ -41,7 +41,7 @@ def print_numbers(images,labels):
   count = min(9, len(images))
   fig, axes = plt.subplots(2, 5, figsize = (15, 5))
 
-  for axis, (image, label) in range(zip(axes.flatten(), images, labels)):
+  for axis, (image, label) in zip(axes.flatten(), zip(images[:count], labels[:count])):
     axis.imshow(image, cmap="gray")
     axis.set_title(f"Label: {label}")
     axis.axis("off")
@@ -53,7 +53,7 @@ def print_numbers(images,labels):
 
 class_numbers = [2,0,8,7,5]
 #Part 1
-class_number_images , class_number_labels = dataset_searcher(class_numbers)
+class_number_images , class_number_labels = dataset_searcher(class_numbers, images, labels)
 #Part 2
 print_numbers(class_number_images , class_number_labels )
 
