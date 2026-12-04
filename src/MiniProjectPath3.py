@@ -22,17 +22,38 @@ X_train, X_test, y_train, y_test = train_test_split(images, labels, test_size=0.
 def dataset_searcher(number_list,images,labels):
   #insert code that when given a list of integers, will find the labels and images
   #and put them all in numpy arrary (at the same time, as training and testing data)
-  pass
-  #return images_nparray, labels_nparray
+  images_list = []
+  labels_list = []
+  for number in number_list:
+    indices = np.where(labels == number)[0]
+    for i in indices:
+      images_list.append(images[i])
+      labels_list.append(labels[i])
+  images_nparray = np.array(images_list)
+  labels_nparray = np.array(labels_list)
+  
+  return images_nparray, labels_nparray
 
 def print_numbers(images,labels):
   #insert code that when given images and labels (of numpy arrays)
   #the code will plot the images and their labels in the title. 
-  pass
+
+  count = min(9, len(images))
+  fig, axes = plt.subplots(2, 5, figsize = (15, 5))
+
+  for axis, (image, label) in zip(axes.flatten(), zip(images[:count], labels[:count])):
+    axis.imshow(image, cmap="gray")
+    axis.set_title(f"Label: {label}")
+    axis.axis("off")
+
+  for axis in list(axes.flatten())[count:]:
+    axis.axis("off")
+
+  plt.show()
 
 class_numbers = [2,0,8,7,5]
 #Part 1
-class_number_images , class_number_labels = dataset_searcher(class_numbers)
+class_number_images , class_number_labels = dataset_searcher(class_numbers, images, labels)
 #Part 2
 print_numbers(class_number_images , class_number_labels )
 
@@ -94,7 +115,7 @@ X_train_poison = X_train + poison
 #When fitting the KernelPCA method, the input image of size 8x8 should be reshaped into 1 dimension
 #So instead of using the X_train_poison data of shape 718 (718 images) by 8 by 8, the new shape would be 718 by 64
 
-X_train_denoised = # fill in the code here
+# X_train_denoised = # fill in the code here
 
 
 #Part 14-15
