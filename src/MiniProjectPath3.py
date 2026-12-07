@@ -68,7 +68,8 @@ X_train_reshaped = X_train.reshape(X_train.shape[0], -1)
 #Now we can fit the model
 model_1.fit(X_train_reshaped, y_train)
 #Part 3 Calculate model1_results using model_1.predict()
-model1_results = model_1.predict(X_train_reshaped)
+X_test_reshaped = X_test.reshape(X_test.shape[0], -1)
+model1_results = model_1.predict(X_test_reshaped)
 
 
 def OverallAccuracy(results, actual_values):
