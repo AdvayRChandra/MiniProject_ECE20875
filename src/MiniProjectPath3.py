@@ -152,7 +152,7 @@ noise_scale = 10.0
 poison = rng.normal(scale=noise_scale, size=X_train.shape)
 
 X_train_poison = X_train + poison
-print("Poisoned training data created.")
+print("\nPoisoned training data created.")
 print_numbers(X_train_poison, y_train, title="Poisoned Training Data (Part 8)", figure_num=5)
 
 
@@ -165,7 +165,7 @@ model_3p = MLPClassifier(random_state=0)
 X_train_poison = X_train_poison.reshape(X_train_poison.shape[0], -1)
 
 # Fit the models with the poisoned training data
-print("\nFitting models with poisoned data")
+print("Fitting models with poisoned data")
 
 # Fitting model 1 (GaussianNB) with poisoned data
 model_1p.fit(X_train_poison, y_train)
@@ -216,6 +216,7 @@ denoiser = KernelPCA(
 
 compressed = denoiser.fit_transform(X_train_poison)
 X_train_denoised = denoiser.inverse_transform(compressed)
+print("\nDenoised training data created.")
 
 #Part 14-15
 #Determine the 3 models performance but with the denoised training data, X_train_denoised and y_train instead of X_train_poison and y_train
@@ -226,7 +227,7 @@ model_2d = KNeighborsClassifier(n_neighbors=10)
 model_3d = MLPClassifier(random_state=0)
 
 # Fitting the models with denoised data
-print("\nFitting models with denoised data")
+print("Fitting models with denoised data")
 
 # Fitting model 1 (GaussianNB) with denoised data
 model_1d.fit(X_train_denoised, y_train)
