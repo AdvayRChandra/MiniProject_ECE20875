@@ -68,7 +68,8 @@ X_train_reshaped = X_train.reshape(X_train.shape[0], -1)
 #Now we can fit the model
 model_1.fit(X_train_reshaped, y_train)
 #Part 3 Calculate model1_results using model_1.predict()
-model1_results = model_1.predict(X_test.reshape(X_test.shape[0], -1))
+X_test_reshaped = X_test.reshape(X_test.shape[0], -1)
+model1_results = model_1.predict(X_test_reshaped)
 
 
 def OverallAccuracy(results, actual_values):
@@ -91,7 +92,7 @@ allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers)
 #Repeat for K Nearest Neighbors
 model_2 = KNeighborsClassifier(n_neighbors=10)
 model_2.fit(X_train_reshaped, y_train)
-model2_results = model_2.predict(X_test.reshape(X_test.shape[0], -1))
+model2_results = model_2.predict(X_test_reshaped)
 
 Model2_Overall_Accuracy = OverallAccuracy(model2_results, y_test)
 print("The overall results of the K-Nearest Neighbors model is " + str(Model2_Overall_Accuracy))
@@ -99,7 +100,7 @@ print("The overall results of the K-Nearest Neighbors model is " + str(Model2_Ov
 #Repeat for the MLP Classifier
 model_3 = MLPClassifier(random_state=0)
 model_3.fit(X_train_reshaped, y_train)
-model3_results = model_3.predict(X_test.reshape(X_test.shape[0], -1))
+model3_results = model_3.predict(X_test_reshaped)
 
 Model3_Overall_Accuracy = OverallAccuracy(model3_results, y_test)
 print("The overall results of the MLP Classifier model is " + str(Model3_Overall_Accuracy))
