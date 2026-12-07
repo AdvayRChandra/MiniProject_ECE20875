@@ -9,9 +9,26 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 import matplotlib.pyplot as plt
+import os
 
 
 rng = np.random.RandomState(1)
+
+def save_figure(fig, figure_num, figures_dir="../figures"):
+  """Save a figure to the figures folder with the specified number."""
+  # Convert to absolute path relative to the script location
+  script_dir = os.path.dirname(os.path.abspath(__file__))
+  figures_path = os.path.join(script_dir, figures_dir)
+  
+  # Create figures directory if it doesn't exist
+  if not os.path.exists(figures_path):
+    os.makedirs(figures_path)
+  
+  # Save the figure with format fig_[#].png
+  filename = os.path.join(figures_path, f"fig_{figure_num}.png")
+  fig.savefig(filename, dpi=100, bbox_inches='tight')
+  print(f"Figure saved to {filename}")
+
 digits = datasets.load_digits()
 images = digits.images
 labels = digits.target
@@ -19,7 +36,7 @@ labels = digits.target
 #Get our training data
 X_train, X_test, y_train, y_test = train_test_split(images, labels, test_size=0.6, shuffle=False)
 
-def dataset_searcher(number_list,images,labels):
+def dataset_searcher(number_list, images, labels):
   #insert code that when given a list of integers, will find the labels and images
   #and put them all in numpy arrary (at the same time, as training and testing data)
   images_list = []
@@ -34,13 +51,13 @@ def dataset_searcher(number_list,images,labels):
   
   return images_nparray, labels_nparray
 
-def print_numbers(images,labels,title="No Title"):
+def print_numbers(images, labels, title="No Title", figure_num=None):
   #insert code that when given images and labels (of numpy arrays)
   #the code will plot the images and their labels in the title. 
 
   count = min(10, len(images))
   fig, axes = plt.subplots(2, 5, figsize = (15, 5))
-  fig.suptitle(title)
+  fig.suptitle(f"Fig {figure_num}: {title}")
 
   for axis, (image, label) in zip(axes.flatten(), zip(images[:count], labels[:count])):
     axis.imshow(image, cmap="gray")
@@ -50,6 +67,10 @@ def print_numbers(images,labels,title="No Title"):
   for axis in list(axes.flatten())[count:]:
     axis.axis("off")
 
+  # Save the figure if figure_num is provided
+  if figure_num is not None:
+    save_figure(fig, figure_num)
+  
   plt.show()
 
 class_numbers = [2,0,8,7,5]
@@ -57,7 +78,7 @@ class_numbers = [2,0,8,7,5]
 class_number_images , class_number_labels = dataset_searcher(class_numbers, images, labels)
 #Part 2
 indices = [np.where(class_number_labels == digit)[0][0] for digit in class_numbers]
-print_numbers(class_number_images[indices], class_number_labels[indices], title="Fig 1: Class Number Images (Part 2)")
+print_numbers(class_number_images[indices], class_number_labels[indices], title="Class Number Images (Part 2)", figure_num=1)
 
 
 model_1 = GaussianNB()
@@ -96,7 +117,7 @@ allnumbers_labels = allnumbers_labels[indices]
 
 allnumbers_images_reshaped = allnumbers_images.reshape(allnumbers_images.shape[0], -1)
 allnumbers_predictions_1 = model_1.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_1, title="Fig 2: All Numbers Predictions - GaussianNB (Part 5)")
+print_numbers(allnumbers_images, allnumbers_predictions_1, title="All Numbers Predictions - GaussianNB (Part 5)", figure_num=2)
 
 #Part 6
 #Repeat for K Nearest Neighbors
@@ -108,7 +129,7 @@ Model2_Overall_Accuracy = OverallAccuracy(model2_results, y_test)
 print("The overall results of the K-Nearest Neighbors model is " + str(Model2_Overall_Accuracy))
 
 allnumbers_predictions_2 = model_2.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_2, title="Fig 3: All Numbers Predictions - KNN (Part 6)")
+print_numbers(allnumbers_images, allnumbers_predictions_2, title="All Numbers Predictions - KNN (Part 6)", figure_num=3)
 
 #Repeat for the MLP Classifier
 model_3 = MLPClassifier(random_state=0)
@@ -119,7 +140,7 @@ Model3_Overall_Accuracy = OverallAccuracy(model3_results, y_test)
 print("The overall results of the MLP Classifier model is " + str(Model3_Overall_Accuracy))
 
 allnumbers_predictions_3 = model_3.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_3, title="Fig 4: All Numbers Predictions - MLP (Part 6)")
+print_numbers(allnumbers_images, allnumbers_predictions_3, title="All Numbers Predictions - MLP (Part 6)", figure_num=4)
 
 #Part 8
 #Poisoning
@@ -129,7 +150,7 @@ poison = rng.normal(scale=noise_scale, size=X_train.shape)
 
 X_train_poison = X_train + poison
 print("Poisoned training data created.")
-print_numbers(X_train_poison, y_train, title="Fig 5: Poisoned Training Data (Part 8)")
+print_numbers(X_train_poison, y_train, title="Poisoned Training Data (Part 8)", figure_num=5)
 
 
 #Part 9-11
@@ -146,7 +167,7 @@ Model1p_Overall_Accuracy = OverallAccuracy(model1p_results, y_test)
 print("The overall results of the Gaussian model is " + str(Model1p_Overall_Accuracy))
 
 allnumbers_predictions_1p = model_1p.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_1p, title="Fig 6: All Numbers Predictions - GaussianNB w/ Poisoned Data (Part 9-11)")
+print_numbers(allnumbers_images, allnumbers_predictions_1p, title="All Numbers Predictions - GaussianNB w/ Poisoned Data (Part 9-11)", figure_num=6)
 
 model_2p.fit(X_train_poison, y_train)
 model2p_results = model_2p.predict(X_test_reshaped)
@@ -154,7 +175,7 @@ Model2p_Overall_Accuracy = OverallAccuracy(model2p_results, y_test)
 print("The overall results of the K-Nearest Neighbors model is " + str(Model2p_Overall_Accuracy))
 
 allnumbers_predictions_2p = model_2p.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_2p, title="Fig 7: All Numbers Predictions - KNN w/ Poisoned Data (Part 9-11)")
+print_numbers(allnumbers_images, allnumbers_predictions_2p, title="All Numbers Predictions - KNN w/ Poisoned Data (Part 9-11)", figure_num=7)
 
 model_3p.fit(X_train_poison, y_train)
 model3p_results = model_3p.predict(X_test_reshaped)
@@ -162,7 +183,7 @@ Model3p_Overall_Accuracy = OverallAccuracy(model3p_results, y_test)
 print("The overall results of the MLP Classifier model is " + str(Model3p_Overall_Accuracy))
 
 allnumbers_predictions_3p = model_3p.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_3p, title="Fig 8: All Numbers Predictions - MLP w/ Poisoned Data (Part 9-11)")
+print_numbers(allnumbers_images, allnumbers_predictions_3p, title="All Numbers Predictions - MLP w/ Poisoned Data (Part 9-11)", figure_num=8)
 
 
 
