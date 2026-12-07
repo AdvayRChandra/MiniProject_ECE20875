@@ -162,27 +162,34 @@ model_3p = MLPClassifier(random_state=0)
 
 X_train_poison = X_train_poison.reshape(X_train_poison.shape[0], -1)
 
+# Fit the models with the poisoned training data
+# Fitting model 1 (GaussianNB) with poisoned data
 model_1p.fit(X_train_poison, y_train)
 model1p_results = model_1p.predict(X_test_reshaped)
 Model1p_Overall_Accuracy = OverallAccuracy(model1p_results, y_test)
 print("The overall results of the Gaussian model is " + str(Model1p_Overall_Accuracy))
 
+# Print predictions for all numbers using model 1 with poisoned data
 allnumbers_predictions_1p = model_1p.predict(allnumbers_images_reshaped)
 print_numbers(allnumbers_images, allnumbers_predictions_1p, title="All Numbers Predictions - GaussianNB w/ Poisoned Data (Part 9-11)", figure_num=6)
 
+# Fitting model 2 (KNeighborsClassifier) with poisoned data
 model_2p.fit(X_train_poison, y_train)
 model2p_results = model_2p.predict(X_test_reshaped)
 Model2p_Overall_Accuracy = OverallAccuracy(model2p_results, y_test)
 print("The overall results of the K-Nearest Neighbors model is " + str(Model2p_Overall_Accuracy))
 
+# Print predictions for all numbers using model 2 with poisoned data
 allnumbers_predictions_2p = model_2p.predict(allnumbers_images_reshaped)
 print_numbers(allnumbers_images, allnumbers_predictions_2p, title="All Numbers Predictions - KNN w/ Poisoned Data (Part 9-11)", figure_num=7)
 
+# Fitting model 3 (MLPClassifier) with poisoned data
 model_3p.fit(X_train_poison, y_train)
 model3p_results = model_3p.predict(X_test_reshaped)
 Model3p_Overall_Accuracy = OverallAccuracy(model3p_results, y_test)
 print("The overall results of the MLP Classifier model is " + str(Model3p_Overall_Accuracy))
 
+# Print predictions for all numbers using model 3 with poisoned data
 allnumbers_predictions_3p = model_3p.predict(allnumbers_images_reshaped)
 print_numbers(allnumbers_images, allnumbers_predictions_3p, title="All Numbers Predictions - MLP w/ Poisoned Data (Part 9-11)", figure_num=8)
 
@@ -214,21 +221,37 @@ model_1d = GaussianNB()
 model_2d = KNeighborsClassifier(n_neighbors=10)
 model_3d = MLPClassifier(random_state=0)
 
+# Fitting the models with denoised data
+# Fitting model 1 (GaussianNB) with denoised data
 model_1d.fit(X_train_denoised, y_train)
 model1d_results = model_1d.predict(X_test_reshaped)
 Model1d_Overall_Accuracy = OverallAccuracy(model1d_results, y_test)
 print("The overall results of the Gaussian model is " + str(Model1d_Overall_Accuracy))
 
+# Print predictions for all numbers using model 1 with denoised data
+allnumbers_predictions_1d = model_1d.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_1d, title="All Numbers Predictions - GaussianNB w/ Denoised Data (Part 14-15)", figure_num=9)
+
+# Fitting model 2 (KNeighborsClassifier) with denoised data
 model_2d.fit(X_train_denoised, y_train)
 model2d_results = model_2d.predict(X_test_reshaped)
 Model2d_Overall_Accuracy = OverallAccuracy(model2d_results, y_test)
 print("The overall results of the K-Nearest Neighbors model is " + str(Model2d_Overall_Accuracy))
 
+# Print predictions for all numbers using model 2 with denoised data
+allnumbers_predictions_2d = model_2d.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_2d, title="All Numbers Predictions - K-Nearest Neighbors w/ Denoised Data (Part 14-15)", figure_num=10)
+
+# Fitting model 3 (MLPClassifier) with denoised data
 model_3d = MLPClassifier(random_state=0, max_iter=1000)
 model_3d.fit(X_train_denoised, y_train)
 model3d_results = model_3d.predict(X_test_reshaped)
 Model3d_Overall_Accuracy = OverallAccuracy(model3d_results, y_test)
 print("The overall results of the MLP Classifier model is " + str(Model3d_Overall_Accuracy))
+
+# Print predictions for all numbers using model 3 with denoised data
+allnumbers_predictions_3d = model_3d.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_3d, title="All Numbers Predictions - MLP w/ Denoised Data (Part 14-15)", figure_num=11)
 
 #Part 16
 #AI-assisted investigation
