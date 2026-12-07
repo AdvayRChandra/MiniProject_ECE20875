@@ -85,17 +85,33 @@ print("The overall results of the Gaussian model is " + str(Model1_Overall_Accur
 
 #Part 5
 allnumbers = [0,1,2,3,4,5,6,7,8,9]
-allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers)
-
+allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers, images, labels)
+allnumbers_images_reshaped = allnumbers_images.reshape(allnumbers_images.shape[0], -1)
+allnumbers_predictions_1 = model_1.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_1)
 
 #Part 6
 #Repeat for K Nearest Neighbors
 model_2 = KNeighborsClassifier(n_neighbors=10)
+model_2.fit(X_train_reshaped, y_train)
+model2_results = model_2.predict(X_test_reshaped)
 
+Model2_Overall_Accuracy = OverallAccuracy(model2_results, y_test)
+print("The overall results of the K-Nearest Neighbors model is " + str(Model2_Overall_Accuracy))
+
+allnumbers_predictions_2 = model_2.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_2)
 
 #Repeat for the MLP Classifier
 model_3 = MLPClassifier(random_state=0)
+model_3.fit(X_train_reshaped, y_train)
+model3_results = model_3.predict(X_test_reshaped)
 
+Model3_Overall_Accuracy = OverallAccuracy(model3_results, y_test)
+print("The overall results of the MLP Classifier model is " + str(Model3_Overall_Accuracy))
+
+allnumbers_predictions_3 = model_3.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_3)
 
 #Part 8
 #Poisoning
