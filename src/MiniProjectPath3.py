@@ -90,7 +90,11 @@ allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers)
 #Part 6
 #Repeat for K Nearest Neighbors
 model_2 = KNeighborsClassifier(n_neighbors=10)
+model_2.fit(X_train_reshaped, y_train)
+model2_results = model_2.predict()
 
+Model2_Overall_Accuracy = OverallAccuracy(model2_results, y_test)
+print("The overall results of the K-Nearest Neighbors model is " + str(Model2_Overall_Accuracy))
 
 #Repeat for the MLP Classifier
 model_3 = MLPClassifier(random_state=0)
