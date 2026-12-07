@@ -38,7 +38,7 @@ def print_numbers(images,labels):
   #insert code that when given images and labels (of numpy arrays)
   #the code will plot the images and their labels in the title. 
 
-  count = min(9, len(images))
+  count = min(10, len(images))
   fig, axes = plt.subplots(2, 5, figsize = (15, 5))
 
   for axis, (image, label) in zip(axes.flatten(), zip(images[:count], labels[:count])):
@@ -55,7 +55,8 @@ class_numbers = [2,0,8,7,5]
 #Part 1
 class_number_images , class_number_labels = dataset_searcher(class_numbers, images, labels)
 #Part 2
-print_numbers(class_number_images , class_number_labels )
+indices = [np.where(class_number_labels == digit)[0][0] for digit in class_numbers]
+print_numbers(class_number_images[indices], class_number_labels[indices])
 
 
 model_1 = GaussianNB()
@@ -86,6 +87,12 @@ print("The overall results of the Gaussian model is " + str(Model1_Overall_Accur
 #Part 5
 allnumbers = [0,1,2,3,4,5,6,7,8,9]
 allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers, images, labels)
+
+# Making sure that figures show for labels 0-9 rather than just the first 5 labels
+indices = [np.where(allnumbers_labels == digit)[0][0] for digit in allnumbers]
+allnumbers_images = allnumbers_images[indices]
+allnumbers_labels = allnumbers_labels[indices]
+
 allnumbers_images_reshaped = allnumbers_images.reshape(allnumbers_images.shape[0], -1)
 allnumbers_predictions_1 = model_1.predict(allnumbers_images_reshaped)
 print_numbers(allnumbers_images, allnumbers_predictions_1)
