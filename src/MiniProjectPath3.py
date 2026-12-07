@@ -15,6 +15,7 @@ import os
 
 rng = np.random.RandomState(1)
 
+# Function to save figures with a specific number in the filename
 def save_figure(fig, figure_num, figures_dir="../figures"):
   """Save a figure to the figures folder with the specified number."""
   # Convert to absolute path relative to the script location
@@ -28,7 +29,7 @@ def save_figure(fig, figure_num, figures_dir="../figures"):
   # Save the figure with format fig_[#].png
   filename = os.path.join(figures_path, f"fig_{figure_num}.png")
   fig.savefig(filename, dpi=100, bbox_inches='tight')
-  print(f"Figure saved to {filename}")
+  # print(f"Figure saved to {filename}")
 
 digits = datasets.load_digits()
 images = digits.images
@@ -103,6 +104,7 @@ def OverallAccuracy(results, actual_values):
 
 
 # Part 4
+print("\nFitting models")
 Model1_Overall_Accuracy = OverallAccuracy(model1_results, y_test)
 print("The overall results of the Gaussian model is " + str(Model1_Overall_Accuracy))
 
@@ -163,6 +165,8 @@ model_3p = MLPClassifier(random_state=0)
 X_train_poison = X_train_poison.reshape(X_train_poison.shape[0], -1)
 
 # Fit the models with the poisoned training data
+print("\nFitting models with poisoned data")
+
 # Fitting model 1 (GaussianNB) with poisoned data
 model_1p.fit(X_train_poison, y_train)
 model1p_results = model_1p.predict(X_test_reshaped)
@@ -222,6 +226,8 @@ model_2d = KNeighborsClassifier(n_neighbors=10)
 model_3d = MLPClassifier(random_state=0)
 
 # Fitting the models with denoised data
+print("\nFitting models with denoised data")
+
 # Fitting model 1 (GaussianNB) with denoised data
 model_1d.fit(X_train_denoised, y_train)
 model1d_results = model_1d.predict(X_test_reshaped)
