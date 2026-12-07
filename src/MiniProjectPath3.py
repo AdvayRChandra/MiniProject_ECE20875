@@ -85,7 +85,7 @@ print("The overall results of the Gaussian model is " + str(Model1_Overall_Accur
 
 #Part 5
 allnumbers = [0,1,2,3,4,5,6,7,8,9]
-allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers)
+allnumbers_images, allnumbers_labels = dataset_searcher(allnumbers, images, labels)
 
 
 #Part 6
