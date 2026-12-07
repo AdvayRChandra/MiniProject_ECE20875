@@ -138,6 +138,7 @@ model_1p = GaussianNB()
 model_2p = KNeighborsClassifier(n_neighbors=10)
 model_3p = MLPClassifier(random_state=0)
 
+X_train_poison = X_train_poison.reshape(X_train_poison.shape[0], -1)
 
 model_1p.fit(X_train_poison, y_train)
 model1p_results = model_1p.predict(X_test_reshaped)
