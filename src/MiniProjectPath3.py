@@ -9,6 +9,7 @@ from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 import matplotlib.pyplot as plt
+from sklearn.decomposition import KernelPCA
 
 
 rng = np.random.RandomState(1)
@@ -152,21 +153,47 @@ model3p_results = model_3p.predict(X_test_reshaped)
 Model3p_Overall_Accuracy = OverallAccuracy(model3p_results, y_test)
 print("The overall results of the MLP Classifier model is " + str(Model3p_Overall_Accuracy))
 
-
-
 #Part 12-13
 #Denoise the poisoned training data, X_train_poison. 
 #hint --> Suggest using KernelPCA method from sklearn library, for denoising the data. 
 #When fitting the KernelPCA method, the input image of size 8x8 should be reshaped into 1 dimension
 #So instead of using the X_train_poison data of shape 718 (718 images) by 8 by 8, the new shape would be 718 by 64
 
-# X_train_denoised = # fill in the code here
+# The input image size is already reshaped to 718 by 64 in the previous steps, so we can directly use it for KernelPCA.
 
+# KernelPCA compresses each noisy digit, then reconstructs the digit from the compressed representation. The reconstructed digit is a denoised version of the original noisy digit.
+denoiser = KernelPCA(
+    n_components=16,
+    kernel="linear",
+    fit_inverse_transform=True,
+)
+
+compressed = denoiser.fit_transform(X_train_poison)
+X_train_denoised = denoiser.inverse_transform(compressed)
 
 #Part 14-15
 #Determine the 3 models performance but with the denoised training data, X_train_denoised and y_train instead of X_train_poison and y_train
 #Explain how the model performances changed after the denoising process.
 
+model_1d = GaussianNB()
+model_2d = KNeighborsClassifier(n_neighbors=10)
+model_3d = MLPClassifier(random_state=0)
+
+model_1d.fit(X_train_denoised, y_train)
+model1d_results = model_1d.predict(X_test_reshaped)
+Model1d_Overall_Accuracy = OverallAccuracy(model1d_results, y_test)
+print("The overall results of the Gaussian model is " + str(Model1d_Overall_Accuracy))
+
+model_2d.fit(X_train_denoised, y_train)
+model2d_results = model_2d.predict(X_test_reshaped)
+Model2d_Overall_Accuracy = OverallAccuracy(model2d_results, y_test)
+print("The overall results of the K-Nearest Neighbors model is " + str(Model2d_Overall_Accuracy))
+
+model_3d = MLPClassifier(random_state=0, max_iter=1000)
+model_3d.fit(X_train_denoised, y_train)
+model3d_results = model_3d.predict(X_test_reshaped)
+Model3d_Overall_Accuracy = OverallAccuracy(model3d_results, y_test)
+print("The overall results of the MLP Classifier model is " + str(Model3d_Overall_Accuracy))
 
 #Part 16
 #AI-assisted investigation
