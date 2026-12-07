@@ -145,15 +145,24 @@ model1p_results = model_1p.predict(X_test_reshaped)
 Model1p_Overall_Accuracy = OverallAccuracy(model1p_results, y_test)
 print("The overall results of the Gaussian model is " + str(Model1p_Overall_Accuracy))
 
+allnumbers_predictions_1p = model_1p.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_1p, title="Fig 6: All Numbers Predictions - GaussianNB w/ Poisoned Data (Part 9-11)")
+
 model_2p.fit(X_train_poison, y_train)
 model2p_results = model_2p.predict(X_test_reshaped)
 Model2p_Overall_Accuracy = OverallAccuracy(model2p_results, y_test)
 print("The overall results of the K-Nearest Neighbors model is " + str(Model2p_Overall_Accuracy))
 
+allnumbers_predictions_2p = model_2p.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_2p, title="Fig 7: All Numbers Predictions - KNN w/ Poisoned Data (Part 9-11)")
+
 model_3p.fit(X_train_poison, y_train)
 model3p_results = model_3p.predict(X_test_reshaped)
 Model3p_Overall_Accuracy = OverallAccuracy(model3p_results, y_test)
 print("The overall results of the MLP Classifier model is " + str(Model3p_Overall_Accuracy))
+
+allnumbers_predictions_3p = model_3p.predict(allnumbers_images_reshaped)
+print_numbers(allnumbers_images, allnumbers_predictions_3p, title="Fig 8: All Numbers Predictions - MLP w/ Poisoned Data (Part 9-11)")
 
 
 
