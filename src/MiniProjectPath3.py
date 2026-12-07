@@ -127,6 +127,8 @@ noise_scale = 10.0
 poison = rng.normal(scale=noise_scale, size=X_train.shape)
 
 X_train_poison = X_train + poison
+print("Poisoned training data created.")
+print_numbers(X_train_poison, y_train)
 
 
 #Part 9-11
