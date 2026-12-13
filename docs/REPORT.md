@@ -21,7 +21,29 @@ When explaining your methodological choices, naturally incorporate the exact phr
 | ---- | ---- | ---- | ---- |
 | GaussianNB | 0.801 | 0.815 | 0.715 |
 | KNN | 0.955 | 0.605 | 0.582 |
-| MLP | 0.914 | 0.794 | 0.262 | 
+| MLP | 0.914 | 0.794 | 0.262 |
+
+### Raw Terminal Output
+```
+Fitting models
+The overall results of the Gaussian model is 0.8007414272474513
+The overall results of the K-Nearest Neighbors model is 0.9545875810936052
+The overall results of the MLP Classifier model is 0.9147358665430955
+
+Poisoned training data created.
+Fitting models with poisoned data
+The overall results of the Gaussian model is 0.8146431881371641
+The overall results of the K-Nearest Neighbors model is 0.6051899907321594
+The overall results of the MLP Classifier model is 0.794253938832252
+
+Denoised training data created.
+Fitting models with denoised data
+The overall results of the Gaussian model is 0.7145505097312326
+The overall results of the K-Nearest Neighbors model is 0.5820203892493049
+The overall results of the MLP Classifier model is 0.2622798887859129
+```
+
+### Interpretation
 
 ## AI-assisted Investigation (for parts 1, 2, and 3):
 State your additional question and identify the AI tool/model used. Describe the analysis, include a resulting figure or table, report at least two concrete checks and their outcomes, and give your own assessment of the conclusions and any corrections.
