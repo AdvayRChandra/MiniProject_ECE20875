@@ -76,17 +76,11 @@ AI Harness: Prime-Agent from Prime Intellect
 
 The main result of the analysis was that we realized that the models themselves got worse at predicting the labels due to the compression, not that the labels inherently got worse. analyze_compression.py compared cleaned digit images, poisened images, and the compressed noisy images(Using KernalPCA then reconstructed), and then evaluated accuracy on the provided dataset. The results were as followed:
 
- ┌────────────┬──────────────────┬───────────────────┬───────────────────────┬──────────────────────┐
- │ Model      │ Clean training,  │ Poisoned          │ Reconstructed         │ Reconstructed        │
- │            │ raw test         │ training, raw     │ training, raw test    │ training and test    │
- │            │                  │ test              │                       │                      │
- ├────────────┼──────────────────┼───────────────────┼───────────────────────┼──────────────────────┤
- │ GaussianNB │ 80.1%            │ 81.5%             │ 71.5%                 │ 78.6%                │
- ├────────────┼──────────────────┼───────────────────┼───────────────────────┼──────────────────────┤
- │ KNN        │ 95.5%            │ 60.5%             │ 58.2%                 │ 70.3%                │
- ├────────────┼──────────────────┼───────────────────┼───────────────────────┼──────────────────────┤
- │ MLP        │ 91.5%            │ 79.4%             │ 26.2%                 │ 82.3%                │
- └────────────┴──────────────────┴───────────────────┴───────────────────────┴──────────────────────┘
+| Model | Clean training, raw test | Poisoned training, raw test | Reconstructed training, raw test | Reconstructed training and test |
+|---|---:|---:|---:|---:|
+| GaussianNB | 80.1% | 81.5% | 71.5% | 78.6% |
+| KNN | 95.5% | 60.5% | 58.2% | 70.3% |
+| MLP | 91.5% | 79.4% | 26.2% | 82.3% |
 
 The reason why we believe these results occured were because natively, the models were trained on reconstructed images, then tested on raw images, and the larger disparity between training data and test data, the worse models perform. Essentially, when it came to the raw test, the training data being poisoned caused less damage to accuracy than the training data being reconstructed.
 
