@@ -9,6 +9,10 @@ Path chosen (1, 2, 3, or 4): 3
 
 ## Dataset Description:
 
+MiniProjectPath3.py loads the scikit-learn digits dataset which contains 1,797 grayscale images of handwritten digits. The images are a 8 × 8 grid of pixels with shading values from 0 to 16. The label is the digit the model should predict, from 0-9.
+
+The program keeps 60% of the images for testing without shuffling them (test_size=0.6, shuffle=False). `fig_1.png` shows the digits 20875 as examples.
+
 ## Methods and Analyses: 
 To analyze the data and develop effective predictions, we chose to develop 3 sets of models: Gaussian Naive-Bayes (GaussianNB), K Nearest Neighbors (KNN), and Multi-layer Perceptron (MLP). These were tasked with predicting the numerical value of an image under different criteria of training.
 
@@ -109,9 +113,13 @@ Remove credentials and private information.
 
 ---
 
+"Before anything, here is the data description for this project: MiniProjectPath3.py loads the scikit-learn digits dataset which contains 1,797 grayscale images of handwritten digits. The images are a 8 × 8 grid of pixels with shading values from 0 to 16. The label is the digit the model should predict, from 0-9.
+
+The program keeps 60% of the images for testing without shuffling them (test_size=0.6, shuffle=False). `fig_1.png` shows the digits 20875 as examples."
+
 "Look at MiniProjectPath3.py to get a scale for the project and run it. Why did the quality of the poisoned data labeling get worse after the compression? Propose an analysis and generate Python code in a file named analyze_compression.py to load the data, perform the analysis, and produce a visualization."
 
-The AI worked on src/analyze_compression.py to compare three classifiers trained on clean, poisoned, or reconstructed digit images. To reconstruct an image, the script compressed its 64 pixel values to 16 components using linear KernelPCA, then converted those components back into an image. The script plotted each classifier’s accuracy on the same unmodified test images in figures/compression_analysis.png. It also tested whether applying the same reconstruction to the test images improved accuracy without retraining the classifier.
+The AI worked on src/analyze_compression.py to compare the three classifiers trained on clean, poisoned, or reconstructed digit images. To reconstruct an image, the script compressed its 64 pixel values to 16 components using KernelPCA, then converted those components back into an image. The script plotted each classifier’s accuracy in figures/compression_analysis.png. It also tested whether applying the same reconstruction to the test images improved accuracy without retraining the classifier.
 
 The largest conclusion of this is that my question may have been somewhat flawed: a better question would have been "Why did the prediction accuracy get worse after compression". 
 
