@@ -44,6 +44,13 @@ The overall results of the MLP Classifier model is 0.2622798887859129
 ```
 
 ### Interpretation
+#### Regular Training
+With the regular training, all 3 models performed as expected, achieving high levels of accuracy. That being said, the GaussianNB generally had the lowest test accuracy by a larger margin, getting only about 80% of the images correct. The KNN had by far the highest prediction accuracy, getting about 96% of the images correct.
+
+#### Poisoned Training
+When the models were trained on poisoned, the accuracy dropped significantly on the KNN and MLP models, with the KNN having the steepest drop and lowest accuracy on poisoned data, dropping from a 96% accuracy to only a 61% accuracy. The drop for the MLP was less steep, dropping from a 91% accuracy to around an 80% accuracy. What was interesting, however, was that the performance of the GaussianNB model not only held up, but actually improved, from an 80% accuracy to an 82% accuracy.
+
+#### Denoised Training
 
 ## AI-assisted Investigation (for parts 1, 2, and 3):
 State your additional question and identify the AI tool/model used. Describe the analysis, include a resulting figure or table, report at least two concrete checks and their outcomes, and give your own assessment of the conclusions and any corrections.
