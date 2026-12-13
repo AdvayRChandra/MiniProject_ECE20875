@@ -42,9 +42,8 @@ for name, make_model in models.items():
         model.fit(X, y_train)             # Test data is not used for fitting
         predictions = model.predict(test)
         accuracy = np.mean(predictions == y_test)
-        nsa = accuracy / (1 + np.std(predictions))
         results[name].append(accuracy)
-        print(name, condition, f"accuracy={accuracy:.3f}", f"NSA={nsa:.3f}")
+        print(name, condition, f"accuracy={accuracy:.3f}")
 
         if condition == "Denoised":
             matched_accuracy = np.mean(model.predict(matched_test) == y_test)
