@@ -51,6 +51,7 @@ With the regular training, all 3 models performed as expected, achieving high le
 When the models were trained on poisoned, the accuracy dropped significantly on the KNN and MLP models, with the KNN having the steepest drop and lowest accuracy on poisoned data, dropping from a 96% accuracy to only a 61% accuracy. The drop for the MLP was less steep, dropping from a 91% accuracy to around an 80% accuracy. What was interesting, however, was that the performance of the GaussianNB model not only held up, but actually improved, from an 80% accuracy to an 82% accuracy.
 
 #### Denoised Training
+Although intended to help resolve the issue of poisoning, the actual results seemed to have the opposite effect, with the performance of all 3 models dropping to a low. The MLP now had the lowest performance, getting only 26% of the images correct, the KNN showed a visible decline as well, and the GaussianNB model seemed to perform the best of the three. 
 
 ## AI-assisted Investigation (for parts 1, 2, and 3):
 State your additional question and identify the AI tool/model used. Describe the analysis, include a resulting figure or table, report at least two concrete checks and their outcomes, and give your own assessment of the conclusions and any corrections.
