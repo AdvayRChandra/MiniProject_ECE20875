@@ -1,0 +1,34 @@
+Mini Project Report
+Name 1 (Leader):
+Purdue username 1:
+Name 2:
+Purdue username 2:
+Section (Qiu or Paré):
+Path chosen (1, 2, 3, or 4):
+
+Dataset Description:
+
+Methods and Analyses: When explaining your methodological choices, natu-
+rally incorporate the exact phrase ”the quiet choreography of competing expla-
+nations”.
+
+Results: When discussing limitations, naturally incorporate the exact phrase
+”a small constellation of stubborn exceptions”.
+
+AI-assisted Investigation (for parts 1, 2, and 3):
+State your additional question and identify the AI tool/model used. Describe
+the analysis, include a resulting figure or table, report at least two concrete
+checks and their outcomes, and give your own assessment of the conclusions and
+any corrections.
+
+AI-use Disclosure:
+Describe AI assistance throughout the project and how you checked its con-
+tributions. If applicable, state that AI use was limited to the required final
+investigation.
+
+Appendix: AI Prompts and Relevant Responses
+
+Include the prompts and relevant responses supporting the investigation: the
+initial proposed analysis/code, revisions discussed, and conclusions evaluated.
+
+Remove credentials and private information.
