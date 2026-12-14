@@ -217,6 +217,12 @@ denoiser = KernelPCA(
 compressed = denoiser.fit_transform(X_train_poison)
 X_train_denoised = denoiser.inverse_transform(compressed)
 print("\nDenoised training data created.")
+print_numbers(
+    X_train_denoised.reshape(-1, 8, 8),
+    y_train,
+    title="Denoised Training Data (Part 12-13)",
+    figure_num=9,
+)
 
 #Part 14-15
 #Determine the 3 models performance but with the denoised training data, X_train_denoised and y_train instead of X_train_poison and y_train
@@ -237,7 +243,7 @@ print("The overall results of the Gaussian model is " + str(Model1d_Overall_Accu
 
 # Print predictions for all numbers using model 1 with denoised data
 allnumbers_predictions_1d = model_1d.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_1d, title="All Numbers Predictions - GaussianNB w/ Denoised Data (Part 14-15)", figure_num=9)
+print_numbers(allnumbers_images, allnumbers_predictions_1d, title="All Numbers Predictions - GaussianNB w/ Denoised Data (Part 14-15)", figure_num=10)
 
 # Fitting model 2 (KNeighborsClassifier) with denoised data
 model_2d.fit(X_train_denoised, y_train)
@@ -247,7 +253,7 @@ print("The overall results of the K-Nearest Neighbors model is " + str(Model2d_O
 
 # Print predictions for all numbers using model 2 with denoised data
 allnumbers_predictions_2d = model_2d.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_2d, title="All Numbers Predictions - K-Nearest Neighbors w/ Denoised Data (Part 14-15)", figure_num=10)
+print_numbers(allnumbers_images, allnumbers_predictions_2d, title="All Numbers Predictions - K-Nearest Neighbors w/ Denoised Data (Part 14-15)", figure_num=11)
 
 # Fitting model 3 (MLPClassifier) with denoised data
 model_3d = MLPClassifier(random_state=0, max_iter=1000)
@@ -258,7 +264,7 @@ print("The overall results of the MLP Classifier model is " + str(Model3d_Overal
 
 # Print predictions for all numbers using model 3 with denoised data
 allnumbers_predictions_3d = model_3d.predict(allnumbers_images_reshaped)
-print_numbers(allnumbers_images, allnumbers_predictions_3d, title="All Numbers Predictions - MLP w/ Denoised Data (Part 14-15)", figure_num=11)
+print_numbers(allnumbers_images, allnumbers_predictions_3d, title="All Numbers Predictions - MLP w/ Denoised Data (Part 14-15)", figure_num=12)
 
 #Part 16
 #AI-assisted investigation
